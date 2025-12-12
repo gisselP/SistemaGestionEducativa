@@ -1,0 +1,252 @@
+<div class="container-fluid p-4">
+  <!-- Header con botón agregar -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0"><i class="bi bi-people-fill me-2"></i>Gestión de Usuarios</h2>
+    <button class="btn btn-primary" (click)="abrirFormularioNuevo()">
+      <i class="bi bi-plus-circle me-2"></i>Agregar Usuario
+    </button>
+  </div>
+
+  <!-- Formulario CREATE/UPDATE -->
+  @if (mostrarFormulario()) {
+    <div class="card mb-4 border-primary">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">
+          @if (usuarioEditando()) {
+            <i class="bi bi-pencil-square me-2"></i>Editar Usuario
+          } @else {
+            <i class="bi bi-person-plus-fill me-2"></i>Nuevo Usuario
+          }
+        </h5>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="usuarioForm" (ngSubmit)="guardarUsuario()">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label class="form-label">Nombre *</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                formControlName="nombre" 
+                placeholder="Ej: Juan"
+                [class.is-invalid]="usuarioForm.get('nombre')?.invalid && usuarioForm.get('nombre')?.touched"
+              >
+              @if (usuarioForm.get('nombre')?.invalid && usuarioForm.get('nombre')?.touched) {
+                <div class="invalid-feedback">El nombre es requerido</div>
+              }
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Apellido *</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                formControlName="apellido" 
+                placeholder="Ej: Pérez"
+                [class.is-invalid]="usuarioForm.get('apellido')?.invalid && usuarioForm.get('apellido')?.touched"
+              >
+              @if (usuarioForm.get('apellido')?.invalid && usuarioForm.get('apellido')?.touched) {
+                <div class="invalid-feedback">El apellido es requerido</div>
+              }
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Email *</label>
+              <input 
+                type="email" 
+                class="form-control" 
+                formControlName="email" 
+                placeholder="Ej: juan@edu.com"
+                [class.is-invalid]="usuarioForm.get('email')?.invalid && usuarioForm.get('email')?.touched"
+              >
+              @if (usuarioForm.get('email')?.invalid && usuarioForm.get('email')?.touched) {
+                <div class="invalid-feedback">Email válido requerido</div>
+              }
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Rol *</label>
+              <select 
+                class="form-select" 
+                formControlName="role"
+                [class.is-invalid]="usuarioForm.get('role')?.invalid && usuarioForm.get('role')?.touched"
+              >
+                <option value="">Seleccionar...</option>
+                <option value="admin">Administrador</option>
+                <option value="profesor">Profesor</option>
+                <option value="estudiante">Estudiante</option>
+              </select>
+              @if (usuarioForm.get('role')?.invalid && usuarioForm.get('role')?.touched) {
+                <div class="invalid-feedback">Seleccione un rol</div>
+              }
+            </div>
+
+            <div class="col-md-12">
+              <label class="form-label">
+                Contraseña 
+                @if (usuarioEditando()) {
+                  <small class="text-muted">(Dejar en blanco para mantener actual)</small>
+                } @else {
+                  <span class="text-danger">*</span>
+                }
+              </label>
+              <input 
+                type="password" 
+                class="form-control" 
+                formControlName="password" 
+                placeholder="Mínimo 6 caracteres"
+                [class.is-invalid]="usuarioForm.get('password')?.invalid && usuarioForm.get('password')?.touched"
+              >
+              @if (usuarioForm.get('password')?.invalid && usuarioForm.get('password')?.touched) {
+                <div class="invalid-feedback">Contraseña mínimo 6 caracteres</div>
+              }
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <button 
+              type="submit" 
+              class="btn btn-success me-2" 
+              [disabled]="usuarioForm.invalid"
+            >
+              <i class="bi bi-check-circle me-2"></i>
+              @if (usuarioEditando()) {
+                Actualizar
+              } @else {
+                Guardar
+              }
+            </button>
+            <button 
+              type="button" 
+              class="btn btn-secondary" 
+              (click)="cerrarFormulario()"
+            >
+              <i class="bi bi-x-circle me-2"></i>Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- Filtros -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-5">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Buscar por nombre, apellido o email..."
+              [value]="searchTerm()"
+              (input)="onSearchChange($any($event.target).value)"
+            />
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <select
+            class="form-select"
+            [value]="filterRole()"
+            (change)="onRoleChange($any($event.target).value)"
+          >
+            <option value="">Todos los roles</option>
+            <option value="admin">Administrador</option>
+            <option value="profesor">Profesor</option>
+            <option value="estudiante">Estudiante</option>
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+            <i class="bi bi-arrow-clockwise me-2"></i>Limpiar
+          </button>
+        </div>
+
+        <div class="col-md-2 text-end">
+          <span class="badge bg-info fs-6">
+            {{ filteredUsuarios().length }} usuarios
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla -->
+  @if (loading()) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+    </div>
+  } @else {
+    <div class="card">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Nombre Completo</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Fecha Registro</th>
+                <th class="text-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (usuario of filteredUsuarios(); track usuario.id) {
+                <tr>
+                  <td>
+                    <strong>{{ usuario.nombre }} {{ usuario.apellido }}</strong>
+                  </td>
+                  <td>
+                    <i class="bi bi-envelope me-2"></i>{{ usuario.email }}
+                  </td>
+                  <td>
+                    <span class="badge" [ngClass]="getRoleBadgeClass(usuario.role)">
+                      {{ usuario.role }}
+                    </span>
+                  </td>
+                  <td>
+                    <span class="badge" [ngClass]="getEstadoBadgeClass(usuario.estado)">
+                      {{ usuario.estado }}
+                    </span>
+                  </td>
+                  <td>{{ usuario.fechaRegistro | date: 'dd/MM/yyyy' }}</td>
+                  <td class="text-center">
+                    <div class="btn-group" role="group">
+                      <button
+                        class="btn btn-sm btn-outline-primary"
+                        (click)="editarUsuario(usuario)"
+                        title="Editar"
+                      >
+                        <i class="bi bi-pencil-square"></i>
+                      </button>
+                      <button
+                        class="btn btn-sm btn-outline-danger"
+                        (click)="eliminarUsuario(usuario)"
+                        title="Eliminar"
+                      >
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="6" class="text-center py-4 text-muted">
+                    <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                    No se encontraron usuarios
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,86 @@
+<div class="container-fluid p-4">
+  <div class="welcome-section mb-4">
+    <h1 class="fw-bold">Bienvenido, {{ userName() }} 👋</h1>
+    <p class="text-muted">{{ getRoleLabel() }} - Sistema de Gestión Educativa</p>
+  </div>
+
+  @if (loading()) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+    </div>
+  } @else {
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div class="stat-card">
+          <div class="stat-icon bg-primary">
+            <i class="bi bi-people"></i>
+          </div>
+          <div class="stat-info">
+            <h3>{{ totalUsuarios() }}</h3>
+            <p>Total Usuarios</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="stat-card">
+          <div class="stat-icon bg-success">
+            <i class="bi bi-book"></i>
+          </div>
+          <div class="stat-info">
+            <h3>{{ totalCursos() }}</h3>
+            <p>Total Cursos</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="stat-card">
+          <div class="stat-icon bg-info">
+            <i class="bi bi-check-circle"></i>
+          </div>
+          <div class="stat-info">
+            <h3>{{ cursosActivos() }}</h3>
+            <p>Cursos Activos</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      @if (userRole() === 'admin') {
+        <div class="col-md-6">
+          <div class="quick-action-card">
+            <h5><i class="bi bi-person-plus me-2"></i>Gestión de Usuarios</h5>
+            <p class="text-muted">Administra usuarios del sistema</p>
+            <a routerLink="/usuarios" class="btn btn-primary">
+              Ir a Usuarios <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
+      }
+
+      <div class="col-md-6">
+        <div class="quick-action-card">
+          <h5><i class="bi bi-book me-2"></i>Gestión de Cursos</h5>
+          <p class="text-muted">
+            @if (userRole() === 'admin') {
+              <span>Administra todos los cursos</span>
+            }
+            @if (userRole() === 'profesor') {
+              <span>Administra tus cursos</span>
+            }
+            @if (userRole() === 'estudiante') {
+              <span>Ver tus cursos inscritos</span>
+            }
+          </p>
+          <a routerLink="/cursos" class="btn btn-success">
+            Ir a Cursos <i class="bi bi-arrow-right ms-2"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  }
+</div>

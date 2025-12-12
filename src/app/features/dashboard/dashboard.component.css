@@ -1,0 +1,245 @@
+/* Dashboard Header */
+.welcome-section h1 {
+  color: #111827;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary-base), var(--secondary-base));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.welcome-section p {
+  color: #6b7280;
+  font-size: 1.1rem;
+}
+
+/* Stat Cards */
+.stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--primary-gradient);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.2);
+  border-color: var(--primary-base);
+}
+
+.stat-card:hover::before {
+  transform: scaleX(1);
+}
+
+.stat-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon.bg-primary {
+  background: var(--primary-gradient);
+}
+
+.stat-icon.bg-success {
+  background: var(--success-gradient);
+}
+
+.stat-icon.bg-warning {
+  background: var(--warning-gradient);
+}
+
+.stat-icon.bg-info {
+  background: var(--info-gradient);
+}
+
+.stat-info {
+  flex: 1;
+}
+
+.stat-info h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  color: #1f2937;
+}
+
+.stat-info p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+/* Quick Action Cards */
+.quick-action-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.quick-action-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--accent-gradient);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.quick-action-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 32px rgba(139, 92, 246, 0.3);
+  border-color: var(--primary-base);
+}
+
+.quick-action-card:hover::before {
+  opacity: 1;
+}
+
+.quick-action-card h5 {
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.75rem;
+  position: relative;
+  z-index: 1;
+  font-size: 1.25rem;
+  transition: color 0.3s ease;
+}
+
+.quick-action-card:hover h5 {
+  color: white;
+}
+
+.quick-action-card h5 i {
+  color: var(--primary-base);
+  font-size: 1.5rem;
+  vertical-align: middle;
+  transition: color 0.3s ease;
+}
+
+.quick-action-card:hover h5 i {
+  color: white;
+}
+
+.quick-action-card p {
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+  color: #6b7280;
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+.quick-action-card:hover p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.quick-action-card .btn {
+  position: relative;
+  z-index: 1;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.quick-action-card .btn-primary {
+  background: var(--primary-gradient);
+}
+
+.quick-action-card .btn-success {
+  background: var(--success-gradient);
+}
+
+.quick-action-card:hover .btn {
+  background: white !important;
+  color: var(--primary-base);
+}
+
+.quick-action-card .btn:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.quick-action-card .btn i {
+  transition: transform 0.3s ease;
+}
+
+.quick-action-card .btn:hover i {
+  transform: translateX(5px);
+}
+
+/* Loading State */
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stat-card {
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+  
+  .stat-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.75rem;
+  }
+  
+  .stat-info h3 {
+    font-size: 1.75rem;
+  }
+  
+  .welcome-section h1 {
+    font-size: 1.75rem;
+  }
+  
+  .quick-action-card {
+    padding: 1.5rem;
+  }
+  
+  .quick-action-card h5 {
+    font-size: 1.1rem;
+  }
+}

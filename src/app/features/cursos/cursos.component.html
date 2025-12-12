@@ -1,0 +1,323 @@
+<div class="container-fluid p-4">
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0"><i class="bi bi-book-fill me-2"></i>Gestión de Cursos</h2>
+    @if (canEdit()) {
+      <button class="btn btn-primary" (click)="abrirFormularioNuevo()">
+        <i class="bi bi-plus-circle me-2"></i>Agregar Curso
+      </button>
+    }
+  </div>
+
+  <!-- Formulario CRUD -->
+  @if (mostrarFormulario()) {
+    <div class="card mb-4 border-primary">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">
+          @if (cursoEditando()) {
+            <i class="bi bi-pencil-square me-2"></i>Editar Curso
+          } @else {
+            <i class="bi bi-plus-square-fill me-2"></i>Nuevo Curso
+          }
+        </h5>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="cursoForm" (ngSubmit)="guardarCurso()">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Nombre del Curso *</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                formControlName="nombre"
+                placeholder="Ej: Programación Web"
+                [class.is-invalid]="cursoForm.get('nombre')?.invalid && cursoForm.get('nombre')?.touched"
+              >
+              @if (cursoForm.get('nombre')?.invalid && cursoForm.get('nombre')?.touched) {
+                <div class="invalid-feedback">El nombre es requerido</div>
+              }
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Código *</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                formControlName="codigo"
+                placeholder="Ej: WEB-301"
+                [class.is-invalid]="cursoForm.get('codigo')?.invalid && cursoForm.get('codigo')?.touched"
+              >
+              @if (cursoForm.get('codigo')?.invalid && cursoForm.get('codigo')?.touched) {
+                <div class="invalid-feedback">El código es requerido</div>
+              }
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Créditos *</label>
+              <input 
+                type="number" 
+                class="form-control" 
+                formControlName="creditos"
+                min="1"
+                max="6"
+                [class.is-invalid]="cursoForm.get('creditos')?.invalid && cursoForm.get('creditos')?.touched"
+              >
+            </div>
+
+            <div class="col-md-12">
+              <label class="form-label">Descripción *</label>
+              <textarea 
+                class="form-control" 
+                formControlName="descripcion"
+                rows="2"
+                placeholder="Descripción del curso"
+                [class.is-invalid]="cursoForm.get('descripcion')?.invalid && cursoForm.get('descripcion')?.touched"
+              ></textarea>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Profesor *</label>
+              <select 
+                class="form-select" 
+                formControlName="profesorId"
+                [class.is-invalid]="cursoForm.get('profesorId')?.invalid && cursoForm.get('profesorId')?.touched"
+              >
+                <option value="">Seleccionar...</option>
+                @for (profesor of profesores(); track profesor.id) {
+                  <option [value]="profesor.id">
+                    {{ profesor.nombre }} {{ profesor.apellido }}
+                  </option>
+                }
+              </select>
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Nivel *</label>
+              <select 
+                class="form-select" 
+                formControlName="nivel"
+                [class.is-invalid]="cursoForm.get('nivel')?.invalid && cursoForm.get('nivel')?.touched"
+              >
+                <option value="">Seleccionar...</option>
+                <option value="básico">Básico</option>
+                <option value="intermedio">Intermedio</option>
+                <option value="avanzado">Avanzado</option>
+              </select>
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Estado *</label>
+              <select class="form-select" formControlName="estado">
+                <option value="activo">Activo</option>
+                <option value="inactivo">Inactivo</option>
+                <option value="finalizado">Finalizado</option>
+              </select>
+            </div>
+
+            <div class="col-md-2">
+              <label class="form-label">Capacidad *</label>
+              <input 
+                type="number" 
+                class="form-control" 
+                formControlName="capacidadMaxima"
+                min="10"
+              >
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <button 
+              type="submit" 
+              class="btn btn-success me-2" 
+              [disabled]="cursoForm.invalid"
+            >
+              <i class="bi bi-check-circle me-2"></i>
+              @if (cursoEditando()) {
+                Actualizar
+              } @else {
+                Guardar
+              }
+            </button>
+            <button 
+              type="button" 
+              class="btn btn-secondary" 
+              (click)="cerrarFormulario()"
+            >
+              <i class="bi bi-x-circle me-2"></i>Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- Filtros -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Buscar curso..."
+              [value]="searchTerm()"
+              (input)="onSearchChange($any($event.target).value)"
+            />
+          </div>
+        </div>
+
+        <div class="col-md-2">
+          <select
+            class="form-select"
+            [value]="filterEstado()"
+            (change)="onEstadoChange($any($event.target).value)"
+          >
+            <option value="">Todos los estados</option>
+            <option value="activo">Activo</option>
+            <option value="inactivo">Inactivo</option>
+            <option value="finalizado">Finalizado</option>
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <select
+            class="form-select"
+            [value]="filterNivel()"
+            (change)="onNivelChange($any($event.target).value)"
+          >
+            <option value="">Todos los niveles</option>
+            <option value="básico">Básico</option>
+            <option value="intermedio">Intermedio</option>
+            <option value="avanzado">Avanzado</option>
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+            <i class="bi bi-arrow-clockwise me-2"></i>Limpiar
+          </button>
+        </div>
+
+        <div class="col-md-2 text-end">
+          <span class="badge bg-info fs-6">
+            {{ filteredCursos().length }} cursos
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grid de cursos -->
+  @if (loading()) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary"></div>
+    </div>
+  } @else {
+    <div class="row g-4">
+      @for (curso of filteredCursos(); track curso.id) {
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm hover-card">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <h5 class="card-title mb-0">{{ curso.nombre }}</h5>
+                @if (canEdit()) {
+                  <div class="dropdown">
+                    <button
+                      class="btn btn-sm dropdown-toggle"
+                      [ngClass]="getEstadoBadgeClass(curso.estado)"
+                      type="button"
+                      data-bs-toggle="dropdown"
+                    >
+                      {{ curso.estado }}
+                    </button>
+                    <ul class="dropdown-menu">
+                      <li>
+                        <a class="dropdown-item" (click)="cambiarEstadoCurso(curso, 'activo')">
+                          <i class="bi bi-check-circle text-success"></i> Activo
+                        </a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item" (click)="cambiarEstadoCurso(curso, 'inactivo')">
+                          <i class="bi bi-pause-circle text-secondary"></i> Inactivo
+                        </a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item" (click)="cambiarEstadoCurso(curso, 'finalizado')">
+                          <i class="bi bi-flag-fill text-info"></i> Finalizado
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                } @else {
+                  <span class="badge" [ngClass]="getEstadoBadgeClass(curso.estado)">
+                    {{ curso.estado }}
+                  </span>
+                }
+              </div>
+
+              <p class="text-muted small mb-3">{{ curso.descripcion }}</p>
+
+              <div class="mb-2">
+                <small class="text-muted">Código:</small>
+                <strong class="ms-2">{{ curso.codigo }}</strong>
+              </div>
+
+              <div class="mb-2">
+                <small class="text-muted">Profesor:</small>
+                <span class="ms-2">{{ curso.profesorNombre }}</span>
+              </div>
+
+              <div class="mb-2">
+                <small class="text-muted">Nivel:</small>
+                <span class="ms-2 fw-bold" [ngClass]="getNivelClass(curso.nivel)">
+                  {{ curso.nivel }}
+                </span>
+              </div>
+
+              <div class="mb-3">
+                <small class="text-muted">Créditos:</small>
+                <span class="ms-2">{{ curso.creditos }}</span>
+              </div>
+
+              @if (canEdit()) {
+                <div class="d-flex gap-2">
+                  <button 
+                    class="btn btn-sm btn-outline-primary flex-fill"
+                    (click)="editarCurso(curso)"
+                  >
+                    <i class="bi bi-pencil-square"></i> Editar
+                  </button>
+                  <button 
+                    class="btn btn-sm btn-outline-danger"
+                    (click)="eliminarCurso(curso)"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="col-12">
+          <div class="text-center py-5 text-muted">
+            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+            No se encontraron cursos
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
+
+<style>
+.hover-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.hover-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15) !important;
+}
+</style>

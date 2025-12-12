@@ -1,0 +1,258 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "admin@edu.com",
+      "password": "admin123",
+      "nombre": "Admin",
+      "apellido": "Sistema",
+      "role": "admin",
+      "estado": "activo",
+      "fechaRegistro": "2024-01-15T00:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "email": "profesor@edu.com",
+      "password": "profe123",
+      "nombre": "Carlos",
+      "apellido": "Rodríguez",
+      "role": "profesor",
+      "estado": "activo",
+      "fechaRegistro": "2024-02-01T00:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "email": "estudiante@edu.com",
+      "password": "est123",
+      "nombre": "María",
+      "apellido": "García",
+      "role": "estudiante",
+      "estado": "activo",
+      "fechaRegistro": "2024-03-01T00:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "email": "juan@edu.com",
+      "password": "juan123",
+      "nombre": "Juan",
+      "apellido": "Pérez",
+      "role": "estudiante",
+      "estado": "activo",
+      "fechaRegistro": "2024-03-05T00:00:00.000Z"
+    },
+    {
+      "id": "5",
+      "email": "ana@edu.com",
+      "password": "ana123",
+      "nombre": "Ana",
+      "apellido": "Torres",
+      "role": "profesor",
+      "estado": "activo",
+      "fechaRegistro": "2024-02-10T00:00:00.000Z"
+    },
+    {
+      "id": "6",
+      "email": "luis@edu.com",
+      "password": "luis123",
+      "nombre": "Luis",
+      "apellido": "Martínez",
+      "role": "estudiante",
+      "estado": "activo",
+      "fechaRegistro": "2024-03-10T00:00:00.000Z"
+    },
+    {
+      "id": "7",
+      "email": "sofia@edu.com",
+      "password": "sofia123",
+      "nombre": "Sofía",
+      "apellido": "López",
+      "role": "estudiante",
+      "estado": "activo",
+      "fechaRegistro": "2024-03-15T00:00:00.000Z"
+    },
+    {
+      "id": "8",
+      "email": "diego@edu.com",
+      "password": "diego123",
+      "nombre": "Diego",
+      "apellido": "Ramírez",
+      "role": "profesor",
+      "estado": "activo",
+      "fechaRegistro": "2024-02-20T00:00:00.000Z"
+    },
+    {
+      "id": "9",
+      "email": "paula@edu.com",
+      "password": "paula123",
+      "nombre": "Paula",
+      "apellido": "Fernández",
+      "role": "estudiante",
+      "estado": "activo",
+      "fechaRegistro": "2024-03-20T00:00:00.000Z"
+    },
+    {
+      "id": "10",
+      "email": "andres@edu.com",
+      "password": "andres123",
+      "nombre": "Andrés",
+      "apellido": "Vargas",
+      "role": "estudiante",
+      "estado": "activo",
+      "fechaRegistro": "2024-03-25T00:00:00.000Z"
+    }
+  ],
+  "cursos": [
+    {
+      "id": "1",
+      "nombre": "Programación Web Avanzada",
+      "descripcion": "Curso completo de desarrollo web con Angular, React y Vue",
+      "codigo": "WEB-301",
+      "profesorId": "2",
+      "profesorNombre": "Carlos Rodríguez",
+      "creditos": 4,
+      "nivel": "avanzado",
+      "estado": "activo",
+      "fechaInicio": "2024-03-01T00:00:00.000Z",
+      "fechaFin": "2024-06-30T00:00:00.000Z",
+      "capacidadMaxima": 30,
+      "estudiantesInscritos": 25
+    },
+    {
+      "id": "2",
+      "nombre": "Base de Datos",
+      "descripcion": "Fundamentos de bases de datos relacionales y NoSQL",
+      "codigo": "DB-201",
+      "profesorId": "2",
+      "profesorNombre": "Carlos Rodríguez",
+      "creditos": 3,
+      "nivel": "intermedio",
+      "estado": "activo",
+      "fechaInicio": "2024-03-01T00:00:00.000Z",
+      "fechaFin": "2024-06-30T00:00:00.000Z",
+      "capacidadMaxima": 35,
+      "estudiantesInscritos": 30
+    },
+    {
+      "id": "3",
+      "nombre": "Introducción a la Programación",
+      "descripcion": "Conceptos básicos de programación con Python",
+      "codigo": "PROG-101",
+      "profesorId": "2",
+      "profesorNombre": "Carlos Rodríguez",
+      "creditos": 3,
+      "nivel": "básico",
+      "estado": "activo",
+      "fechaInicio": "2024-03-01T00:00:00.000Z",
+      "fechaFin": "2024-06-30T00:00:00.000Z",
+      "capacidadMaxima": 40,
+      "estudiantesInscritos": 38
+    },
+    {
+      "id": "4",
+      "nombre": "Desarrollo Móvil",
+      "descripcion": "Creación de aplicaciones móviles con React Native",
+      "codigo": "MOB-301",
+      "profesorId": "5",
+      "profesorNombre": "Ana Torres",
+      "creditos": 4,
+      "nivel": "avanzado",
+      "estado": "inactivo",
+      "fechaInicio": "2024-07-01T00:00:00.000Z",
+      "fechaFin": "2024-10-31T00:00:00.000Z",
+      "capacidadMaxima": 25,
+      "estudiantesInscritos": 0
+    },
+    {
+      "id": "5",
+      "nombre": "Diseño de Interfaces",
+      "descripcion": "Principios de UX/UI y diseño web moderno",
+      "codigo": "DES-201",
+      "profesorId": "8",
+      "profesorNombre": "Diego Ramírez",
+      "creditos": 3,
+      "nivel": "intermedio",
+      "estado": "activo",
+      "fechaInicio": "2024-03-01T00:00:00.000Z",
+      "fechaFin": "2024-06-30T00:00:00.000Z",
+      "capacidadMaxima": 30,
+      "estudiantesInscritos": 22
+    },
+    {
+      "id": "6",
+      "nombre": "Algoritmos y Estructuras de Datos",
+      "descripcion": "Análisis de algoritmos y estructuras de datos fundamentales",
+      "codigo": "ALG-301",
+      "profesorId": "8",
+      "profesorNombre": "Diego Ramírez",
+      "creditos": 4,
+      "nivel": "avanzado",
+      "estado": "activo",
+      "fechaInicio": "2024-03-01T00:00:00.000Z",
+      "fechaFin": "2024-06-30T00:00:00.000Z",
+      "capacidadMaxima": 25,
+      "estudiantesInscritos": 20
+    }
+  ],
+  "inscripciones": [
+    {
+      "id": "1",
+      "estudianteId": "3",
+      "cursoId": "1"
+    },
+    {
+      "id": "2",
+      "estudianteId": "3",
+      "cursoId": "3"
+    },
+    {
+      "id": "3",
+      "estudianteId": "4",
+      "cursoId": "3"
+    },
+    {
+      "id": "4",
+      "estudianteId": "4",
+      "cursoId": "2"
+    },
+    {
+      "id": "5",
+      "estudianteId": "6",
+      "cursoId": "1"
+    },
+    {
+      "id": "6",
+      "estudianteId": "6",
+      "cursoId": "5"
+    },
+    {
+      "id": "7",
+      "estudianteId": "7",
+      "cursoId": "2"
+    },
+    {
+      "id": "8",
+      "estudianteId": "7",
+      "cursoId": "3"
+    },
+    {
+      "id": "9",
+      "estudianteId": "9",
+      "cursoId": "5"
+    },
+    {
+      "id": "10",
+      "estudianteId": "9",
+      "cursoId": "6"
+    },
+    {
+      "id": "11",
+      "estudianteId": "10",
+      "cursoId": "1"
+    },
+    {
+      "id": "12",
+      "estudianteId": "10",
+      "cursoId": "3"
+    }
+  ]
+}

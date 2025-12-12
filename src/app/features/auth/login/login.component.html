@@ -1,0 +1,122 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="logo-container">
+        <i class="bi bi-mortarboard-fill"></i>
+      </div>
+      <h2>Sistema de Gestión Educativa</h2>
+      <p class="text-muted">Inicia sesión para continuar</p>
+    </div>
+
+    @if (error()) {
+      <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        {{ error() }}
+        <button type="button" class="btn-close" (click)="error.set('')"></button>
+      </div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label for="email" class="form-label">Correo Electrónico</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-envelope"></i>
+          </span>
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            formControlName="email"
+            placeholder="correo@ejemplo.com"
+            [class.is-invalid]="f['email'].invalid && f['email'].touched"
+          />
+        </div>
+        @if (f['email'].invalid && f['email'].touched) {
+          <div class="invalid-feedback d-block">
+            @if (f['email'].errors?.['required']) {
+              <span>El correo es requerido</span>
+            }
+            @if (f['email'].errors?.['email']) {
+              <span>Ingresa un correo válido</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Contraseña</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-lock"></i>
+          </span>
+          <input
+            [type]="showPassword() ? 'text' : 'password'"
+            class="form-control"
+            id="password"
+            formControlName="password"
+            placeholder="••••••"
+            [class.is-invalid]="f['password'].invalid && f['password'].touched"
+          />
+          <button
+            class="btn btn-outline-secondary"
+            type="button"
+            (click)="togglePassword()"
+          >
+            <i [class]="showPassword() ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
+        @if (f['password'].invalid && f['password'].touched) {
+          <div class="invalid-feedback d-block">
+            @if (f['password'].errors?.['required']) {
+              <span>La contraseña es requerida</span>
+            }
+            @if (f['password'].errors?.['minlength']) {
+              <span>Mínimo 6 caracteres</span>
+            }
+          </div>
+        }
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary w-100 mb-3"
+        [disabled]="loginForm.invalid || loading()"
+      >
+        @if (loading()) {
+          <span class="spinner-border spinner-border-sm me-2"></span>
+          <span>Iniciando sesión...</span>
+        } @else {
+          <span>Iniciar Sesión</span>
+        }
+      </button>
+    </form>
+
+    <div class="test-credentials">
+      <p class="text-muted small mb-2">Credenciales de prueba:</p>
+      <div class="d-flex gap-2 justify-content-center flex-wrap">
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-primary"
+          (click)="fillTestCredentials('admin')"
+        >
+          <i class="bi bi-person-badge"></i> Admin
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-success"
+          (click)="fillTestCredentials('profesor')"
+        >
+          <i class="bi bi-person-video3"></i> Profesor
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-info"
+          (click)="fillTestCredentials('estudiante')"
+        >
+          <i class="bi bi-person"></i> Estudiante
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
